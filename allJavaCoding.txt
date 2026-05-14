@@ -1,0 +1,283 @@
+1. //Object array
+const laptop={ 
+    model :'acer NodeIterator',
+    realseDate:2024, 
+    screenSize:15.6, 
+    ram:'8Gb',
+    gpu:'Nvidia RTX 2050' 
+
+     }
+ const hi=Object.keys(laptop);
+ for(const hello of hi){
+    console.log(hi,hello,laptop[hello]);
+ }
+
+ //   number reverse
+const number=[1,2,3,4,5,6];
+console.log(number.reverse());//method 1
+
+for(let i=number.length-1;i>=0;i--){
+console.log(number[i]);                  //method 2
+}
+
+let reverse;
+for(let i=0;i<number.length;i++){
+
+reverse.unshift(number[i]);    //method3
+}
+console.log(reverse);
+
+for(const num of number){
+
+    reverse.unshift(num);
+}
+console.log(reverse);
+
+//asccending or descending  order  in js
+
+//array of Object
+
+const number=[1,2,3,4,5,6];
+const player=[{},{},{}];
+const employees=[
+      {name :'Ishmam' , age :22,income:35000,Id:'25-36-14020'},
+        {name :'Rihan ' , age :25,income:38000,Id:'25-36-18020'},
+          {name :'shuvo' , age :20,income:85000,Id:'25-96-14020'},
+            {name :'Kanun' , age :32,income:15000,Id:'25-36-14020'},
+               {name :'nokibshmam' , age :29,income:65000,Id:'25-36-14020'},
+]
+console.log(employees[0].age);
+for(const  empname of employees){
+    console.log(empname.name);
+}
+//chnage the copied arry element
+const nun=[1,5,9,14,253,141,222];
+const newnuber=Array.from(nun);
+ newnuber.push(8);
+console.log(nun);
+console.log(newnuber);
+//duble valaue array problem
+
+const nam2=['abul','babul','kabul','sabul','abul','sabul'];
+const number=[12,25,11,2,14,15,11,12,15,22,17,20,19];
+
+function nodupt(array){
+    console.log(array);
+    for (const item of array ){
+        if(array.includes(item)=== false){
+            console.log(array);
+        }
+    }
+}
+
+nodupt(nam2);
+nodupt(number);
+//java script Math
+const mini=Math.max(1,33,-55,45,77174,1442);
+console.log(mini);
+console.log(Math.PI);
+console.log(Math.abs(5-22));
+console.log(Math.round(2.252));
+console.log(Math.abs(3.88));
+console.log(Math.random()*100);
+console.log(Math.round(Math.random()*100));
+console.log(Math.round(Math.random()*100));
+console.log(Math.round(Math.random()*100));
+console.log(Math.round(Math.random()*100));
+console.log(Math.round(Math.random()*100));
+console.log(Math.round(Math.random()*10));
+// find the cheap price from Array
+  const price =[20,12,145,454,4757,454,14,77];
+  function getMIn(nubrs){
+    let max=price[0];
+    for(const num of nubrs){
+    if (max>num){
+        max=num;
+    }
+    }
+    return max;
+}
+
+    let cheap =getMIn(price);
+    console.log("the cheap price is:"+cheap);
+
+    ..................................................
+    const person={
+    name:"hero alalm",
+    friend:['Rakin','Shakib','Shuvo','nokib'],
+    age:23,
+    fevorite_color:'red'
+}
+
+const jsondata= JSON.stringify(person);
+console.log(jsondata);
+const plan=JSON.parse(jsondata);
+console.log("....................");
+console.log(plan);
+//finds outs the keys 
+const keys = Object.keys(person);
+console.log(keys);
+const vaus = Object.values(person);
+console.log(vaus);
+const phone=[
+
+ {name: 'xioami',price:12222,color:"red",camera:"48mx"},
+ {name: 'oppo',price:12002,color:"white",camera:"78mx"},
+ {name: 'one plus',price:100002,color:"black",camera:"68mx"},
+ {name: 'apple',price:12222,color:"yellow",camera:"210mx"},
+
+]
+
+const phn= phone.filter(p=>p.price===12002); //filter the vavlue of elelment  wich is match with condition
+console.log(phn);
+const phn2= phone.map(p=>p.price);//give spesific value of  all array
+console.log(phn2);
+
+// add new elelment to phone
+const element={
+ name:'vivo',
+ price:122000,
+ color:'gold',
+ camera:"37mp"
+}
+
+const newarray=[...phone,element];
+console.log(newarray);
+
+//  Remove oppo and add vivo
+
+const remaining=phone.filter(r=>r.name!=="oppo");
+const adust=[...remaining,element];
+console.log(adust);
+
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+react
+
+
+
+import { useState } from 'react'
+import reactLogo from './assets/react.svg'
+import viteLogo from './assets/vite.svg'
+import heroImg from './assets/hero.png'
+import './App.css'
+
+function App() {
+  const [count, setCount] = useState(0)
+
+  return (
+    <>
+      <Sport player="musfiq" run='12000'></Sport>
+       <Sport player='sharuk' run='1200' ></Sport>
+        <Sport player='momota' run='5000'></Sport>
+        <Student name="ishmam"  classe='uni'></Student>
+        <Student name="shuvo"  classe='9'></Student>
+        <Student name="riyad"  classe='10'></Student>
+        <Student name="shakib"  classe='11'></Student>
+    </>
+  )
+}
+     
+function Sport( onst ){
+ const sport="cricket";
+  return(
+     <div style={{
+      border:"2px solid black",
+      color:'red',
+     }}>
+      <h1>Sport name is : {sport}, Player name:{onst.player}</h1>
+      <p> {sport}  run :{onst.run} {onst.age}</p>
+
+     </div>
+
+  )
+}
+
+function Student( {name,classe}){
+
+  return(
+ <div className='class1'>
+  <h1> Name:{name}</h1>
+  <p> Class:{classe}</p>
+
+</div>
+  )
+}
+
+export default App
+
+
+
+-----------------------------------------------------------------------------
+react milestone-7,module-37
+video-2:
+import { useState } from 'react'
+import reactLogo from './assets/react.svg'
+import viteLogo from './assets/vite.svg'
+import heroImg from './assets/hero.png'
+import './App.css'
+
+function App() {
+  const [count, setCount] = useState(0)
+  function handle(){
+    alert("i am click");
+  }
+  const free=()=>{
+     alert('you are clocked');
+ 
+  }
+  return (
+    <>
+      <h3>vite+react</h3>
+      
+      <button onClick={handle} >fukme</button>
+      <button onClick={ 
+        function handert(){
+          alert("fuck me yehhhaaa")
+        }
+      }>fukme</button>
+     <button onClick={free}>Rofiq</button>
+     <button onClick={()=>{alert("rofiq clock")}}>Rofiq</button>
+    </>
+  )
+}
+
+export default App
+......................................................................................................
+react milestone-7,module-37,video-5
+import { useState } from "react"
+
+
+export default function Count(){
+  let [run,setrun]=useState(0);
+   const runupdate=()=>{
+   let update=run+1;
+   setrun(update)
+ 
+   }
+   const runupdate1=()=>{
+   let update=run+2;
+   setrun(update)
+ 
+   }
+   const runupdate2=()=>{
+   let update=run+6;
+   setrun(update)
+ 
+   }
+   const runupdate3=()=>{
+   let update=run+4;
+   setrun(update);
+ 
+   }
+    return(
+     <div>
+        <h1>Player from Bangladesh</h1>
+         <h3> player run: {run}</h3>
+         <button onClick={runupdate}>single</button> <br />
+         <button onClick={runupdate1}>double</button> <br />
+         <button onClick={runupdate2}>six</button> <br />
+         <button onClick={runupdate3}>fours</button>
+     </div>
+    )
+}
